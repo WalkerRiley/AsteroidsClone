@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MeteorSprites" format=3 uid="uid://cx5dlr0sligfn"]
+
+[ext_resource type="Script" uid="uid://be7emxgihtjdn" path="res://Resource/meteorsprites.gd" id="1_fvrba"]
+[ext_resource type="Texture2D" uid="uid://b56k18d2gptqb" path="res://Assets/meteorGrey_big1.png" id="1_mtqiq"]
+[ext_resource type="Texture2D" uid="uid://ttw6fefre8qy" path="res://Assets/meteorGrey_big2.png" id="2_53bac"]
+[ext_resource type="Texture2D" uid="uid://cl3nho6ufxqem" path="res://Assets/meteorGrey_big3.png" id="3_rk43t"]
+[ext_resource type="Texture2D" uid="uid://c8wecilfdjlp5" path="res://Assets/meteorGrey_big4.png" id="4_kokp4"]
+[ext_resource type="Texture2D" uid="uid://kew1u4xy8pbn" path="res://Assets/meteorGrey_med1.png" id="5_utogg"]
+[ext_resource type="Texture2D" uid="uid://bwjb8f0xibtfj" path="res://Assets/meteorGrey_med2.png" id="6_64dh5"]
+[ext_resource type="Texture2D" uid="uid://bt8pg47bv5kij" path="res://Assets/meteorGrey_small1.png" id="8_iwarb"]
+[ext_resource type="Texture2D" uid="uid://c685005vqtkco" path="res://Assets/meteorGrey_small2.png" id="9_08o05"]
+[ext_resource type="Texture2D" uid="uid://dwc05c3rh14t1" path="res://Assets/meteorGrey_tiny1.png" id="10_pphdy"]
+[ext_resource type="Texture2D" uid="uid://dendr0hibk3pf" path="res://Assets/meteorGrey_tiny2.png" id="11_2kejq"]
+
+[resource]
+script = ExtResource("1_fvrba")
+large_meteor = Array[Texture2D]([ExtResource("1_mtqiq"), ExtResource("2_53bac"), ExtResource("3_rk43t"), ExtResource("4_kokp4")])
+medium_meteor = Array[Texture2D]([ExtResource("5_utogg"), ExtResource("6_64dh5")])
+small_meteor = Array[Texture2D]([ExtResource("8_iwarb"), ExtResource("9_08o05")])
+tiny_meteor = Array[Texture2D]([ExtResource("10_pphdy"), ExtResource("11_2kejq")])
+metadata/_custom_type_script = "uid://be7emxgihtjdn"

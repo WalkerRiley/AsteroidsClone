@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot 3 specific
+.import/
+
+# Exported projects
+*.apk
+*.aab
+*.exe
+*.x86_64
+*.dmg
+*.zip
+
+# Mac files
+.DS_Store
+
+# Mono/C# specifics
+.mono/
+data_*/
+mono_crash.*.json

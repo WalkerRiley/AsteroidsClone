@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://vq5qlf4fwb2t"]
+
+[ext_resource type="Script" uid="uid://c5668fmos3snu" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://dj6yv2nkeqnbm" path="res://Assets/darkPurple.png" id="1_jjgbg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8gbba"]
+font_size = 50
+outline_size = 2
+outline_color = Color(1, 0, 0, 1)
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 0.75686276)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jjvhh"]
+font_size = 25
+shadow_color = Color(0, 0, 0, 0.75686276)
+
+[node name="Main" type="Node2D" unique_id=608117386]
+script = ExtResource("1_bo1nx")
+metadata/_edit_vertical_guides_ = [576.0]
+
+[node name="DarkPurple" type="Sprite2D" parent="." unique_id=1417195683]
+position = Vector2(576.00006, 327)
+scale = Vector2(4.546875, 2.5625)
+texture = ExtResource("1_jjgbg")
+
+[node name="Label" type="Label" parent="." unique_id=548249978]
+offset_left = 354.0
+offset_top = 111.0
+offset_right = 799.0
+offset_bottom = 180.0
+text = "ASTEROIDS CLONE"
+label_settings = SubResource("LabelSettings_8gbba")
+
+[node name="Label2" type="Label" parent="." unique_id=1566921960]
+offset_left = 354.0
+offset_top = 244.0
+offset_right = 463.0
+offset_bottom = 469.0
+text = "W & Up Arrow
+A & Left Arrow
+D & Right Arrow
+Space
+F
+Enter"
+label_settings = SubResource("LabelSettings_jjvhh")
+
+[node name="Label4" type="Label" parent="." unique_id=682879405]
+offset_left = 568.0
+offset_top = 244.0
+offset_right = 760.0
+offset_bottom = 469.0
+text = "=
+=
+=
+=
+=
+="
+label_settings = SubResource("LabelSettings_jjvhh")
+
+[node name="Label3" type="Label" parent="." unique_id=112272427]
+offset_left = 648.0
+offset_top = 244.0
+offset_right = 822.0
+offset_bottom = 469.0
+text = "Thrust
+Rotate Left
+Rotate Right
+Fire
+Hyperspace
+Start Next Life"
+label_settings = SubResource("LabelSettings_jjvhh")
+
+[node name="Button" type="Button" parent="." unique_id=1938298372]
+offset_left = 496.0
+offset_top = 542.0
+offset_right = 657.0
+offset_bottom = 585.0
+theme_override_font_sizes/font_size = 25
+text = "START GAME"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

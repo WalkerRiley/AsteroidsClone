@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://7ygmy5j4e3kq"]
+
+[ext_resource type="Script" uid="uid://34kxak4dngmc" path="res://Scripts/asteroid.gd" id="1_0tomg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a2bka"]
+
+[node name="Asteroid" type="Area2D" unique_id=1212776346 groups=["enemy"]]
+script = ExtResource("1_0tomg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=575782059]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675053135]
+shape = SubResource("CircleShape2D_a2bka")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

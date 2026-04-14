@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://b344cqbdcqbhy"]
+
+[ext_resource type="PackedScene" uid="uid://2o0in4xwtq3n" path="res://Scenes/ship.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://cjswvm1nu8e7u" path="res://Scripts/game.gd" id="1_wrm1d"]
+[ext_resource type="Texture2D" uid="uid://dj6yv2nkeqnbm" path="res://Assets/darkPurple.png" id="2_wowpa"]
+[ext_resource type="Texture2D" uid="uid://dc4rvuoltpm30" path="res://Assets/playerShip2_red.png" id="4_3dryh"]
+[ext_resource type="AudioStream" uid="uid://cyyrrgwsn5026" path="res://Assets/Sounds/universfield-impact-cinematic-boom-352465.mp3" id="6_i6g32"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wrm1d"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_wowpa"]
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.37254903)
+
+[node name="Game" type="Node2D" unique_id=1383046745]
+script = ExtResource("1_wrm1d")
+metadata/_edit_vertical_guides_ = [576.0]
+
+[node name="DarkPurple" type="Sprite2D" parent="." unique_id=12204805]
+position = Vector2(576.00006, 327)
+scale = Vector2(4.546875, 2.5625)
+texture = ExtResource("2_wowpa")
+
+[node name="Ship" parent="." unique_id=947882594 instance=ExtResource("1_ebmjs")]
+position = Vector2(576, 324)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=959180029]
+
+[node name="Score" type="Label" parent="CanvasLayer" unique_id=539842708]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "00"
+label_settings = SubResource("LabelSettings_wrm1d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="L1" type="Sprite2D" parent="CanvasLayer" unique_id=1793833103]
+position = Vector2(50, 20)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_3dryh")
+
+[node name="L2" type="Sprite2D" parent="CanvasLayer" unique_id=412594974]
+position = Vector2(80, 20)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_3dryh")
+
+[node name="L3" type="Sprite2D" parent="CanvasLayer" unique_id=781793498]
+position = Vector2(110, 20)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_3dryh")
+
+[node name="HighScoreLabel" type="Label" parent="CanvasLayer" unique_id=214874439]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 253.0
+offset_right = 293.0
+offset_bottom = 42.0
+grow_horizontal = 2
+text = "High Score: "
+label_settings = SubResource("LabelSettings_wrm1d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScore" type="Label" parent="CanvasLayer" unique_id=832536247]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 373.0
+offset_right = 544.0
+offset_bottom = 42.0
+grow_horizontal = 2
+text = "00"
+label_settings = SubResource("LabelSettings_wrm1d")
+vertical_alignment = 1
+
+[node name="NewGame" type="Button" parent="CanvasLayer" unique_id=1615827857]
+visible = false
+offset_left = 529.0
+offset_top = 309.0
+offset_right = 624.0
+offset_bottom = 340.0
+text = "NEW GAME"
+
+[node name="GameOverTimer" type="Timer" parent="CanvasLayer" unique_id=1365575441]
+one_shot = true
+
+[node name="HyperspaceReady" type="Label" parent="CanvasLayer" unique_id=461388398]
+offset_left = 494.0
+offset_top = 621.0
+offset_right = 657.0
+offset_bottom = 644.0
+text = "!HYPERSPACE READY!"
+
+[node name="NextWave" type="Label" parent="CanvasLayer" unique_id=83973889]
+visible = false
+offset_left = 487.0
+offset_top = 261.0
+offset_right = 665.0
+offset_bottom = 284.0
+text = "NEXT WAVE INCOMING"
+label_settings = SubResource("LabelSettings_wowpa")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextWaveTimer" type="Timer" parent="CanvasLayer" unique_id=991298821]
+wait_time = 3.0
+one_shot = true
+
+[node name="OnHit" type="AudioStreamPlayer" parent="." unique_id=1001548439]
+stream = ExtResource("6_i6g32")
+volume_db = -8.0
+pitch_scale = 0.7
+
+[connection signal="pressed" from="CanvasLayer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="timeout" from="CanvasLayer/GameOverTimer" to="." method="_on_game_over_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/NextWaveTimer" to="." method="_on_next_wave_timer_timeout"]

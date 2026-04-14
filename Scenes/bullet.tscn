@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://hvqlcd4ryfxd"]
+
+[ext_resource type="Script" uid="uid://gyptlohh3cj4" path="res://Scripts/bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://umrn4dynpnmu" path="res://Assets/laserBlue15.png" id="1_xjght"]
+[ext_resource type="AudioStream" uid="uid://crabi47djl6sl" path="res://Assets/Sounds/laserSmall_001.ogg" id="3_ycag2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oduel"]
+size = Vector2(12, 58)
+
+[node name="Bullet" type="Area2D" unique_id=1417119128 groups=["bullet"]]
+script = ExtResource("1_oduel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=77767438]
+texture = ExtResource("1_xjght")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1847642054]
+shape = SubResource("RectangleShape2D_oduel")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=511883256]
+
+[node name="Bullet" type="AudioStreamPlayer" parent="." unique_id=1751266477]
+stream = ExtResource("3_ycag2")
+volume_db = -8.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
